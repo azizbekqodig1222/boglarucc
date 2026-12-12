@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGRO TECH — Aqlli Qishloq Xo'jaligi Platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-seedling"></i></div>
+        <div>
+          <span class="brand-name">AGRO TECH</span>
+          <span class="brand-sub">Smart Farm OS</span>
+        </div>
+      </div>
+      <button class="close-sidebar" id="closeSidebar" aria-label="Menyuni yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-tab="dashboard">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Boshqaruv Paneli</span>
+      </button>
+      <button class="nav-item" data-tab="crops">
+        <i class="fa-solid fa-wheat-awn"></i>
+        <span>Ekinlar Katalogi</span>
+      </button>
+      <button class="nav-item" data-tab="library">
+        <i class="fa-solid fa-book-open"></i>
+        <span>O'simliklar Kutubxonasi</span>
+      </button>
+      <button class="nav-item" data-tab="irrigation">
+        <i class="fa-solid fa-droplet"></i>
+        <span>Sug'orish va Tuproq</span>
+      </button>
+      <button class="nav-item" data-tab="calendar">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>Ekin Taqvim</span>
+      </button>
+      <button class="nav-item" data-tab="equipment">
+        <i class="fa-solid fa-tractor"></i>
+        <span>Agro Texnika</span>
+      </button>
+      <button class="nav-item" data-tab="news">
+        <i class="fa-solid fa-newspaper"></i>
+        <span>Agro Yangiliklar</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sim-notice-box">
+        <i class="fa-solid fa-flask"></i>
+        <p><strong>Demo Rejim:</strong> Sensor va ob-havo ma'lumotlari o'quv va simulyatsiya maqsadida modellashtirilgan.</p>
+      </div>
+      <button class="reset-btn" id="resetStorageBtn">
+        <i class="fa-solid fa-rotate-left"></i> Ma'lumotlarni tiklash
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Layout -->
+  <div class="main-wrapper">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="globalSearch" placeholder="Ekinlar, texnika yoki maqolalarni qidirish..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="demo-pill" title="Jonli API ulanmagan — simulyatsiya ma'lumotlari">
+          <span class="pulse-dot"></span>
+          <span>SIMULYATSIYA REJIMI</span>
+        </div>
+        <div class="farm-selector">
+          <i class="fa-solid fa-location-dot"></i>
+          <select id="sectorSelect" aria-label="Dalani tanlash">
+            <option value="sector-a">Sektor A — Toshkent (G'alla)</option>
+            <option value="sector-b">Sektor B — Farg'ona (Bog'dorchilik)</option>
+            <option value="sector-c">Sektor C — Samarqand (Sabzavot)</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="content">
+      <!-- 1. DASHBOARD SECTION -->
+      <section class="tab-section active" id="tab-dashboard">
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+          <div class="hero-overlay">
+            <div class="hero-text">
+              <span class="badge-light">AGRO TECH INTELLIGENCE 2026</span>
+              <h1>Zamonaviy Aqlli Fermerlik Boshqaruvi</h1>
+              <p>Hosildorlikni oshiring, suv resurslarini tejang va tuproq holatini raqamli simulyatsiya orqali nazorat qiling.</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-jump="irrigation">
+                  <i class="fa-solid fa-sliders"></i> Sug'orishni Boshqarish
+                </button>
+                <button class="btn btn-outline-white" data-jump="crops">
+                  <i class="fa-solid fa-seedling"></i> Ekinlarni Ko'rish
+                </button>
+              </div>
+            </div>
+
+            <!-- Weather Demo Widget -->
+            <div class="weather-demo-card">
+              <div class="weather-header">
+                <span><i class="fa-solid fa-cloud-sun"></i> Ob-havo (Demo Ma'lumot)</span>
+                <span class="sim-tag">Simulyatsiya</span>
+              </div>
+              <div class="weather-main">
+                <div class="weather-temp" id="weatherTemp">+24°C</div>
+                <div class="weather-desc">
+                  <strong id="weatherCondition">Ochiq va quyoshli</strong>
+                  <small id="weatherRegion">Toshkent viloyati (Namuna)</small>
+                </div>
+              </div>
+              <div class="weather-metrics">
+                <div><span>Namlik</span><strong id="weatherHumidity">48%</strong></div>
+                <div><span>Shamol</span><strong id="weatherWind">12 km/s</strong></div>
+                <div><span>Yog'in</span><strong id="weatherRain">5%</strong></div>
+              </div>
+              <div class="weather-disclaimer">
+                * Jonli meteorologik stansiya emas, demo ko'rsatkichlar.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Metrics -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon green"><i class="fa-solid fa-droplet"></i></div>
+            <div class="kpi-info">
+              <span class="kpi-label">Tuproq Namligi <em class="sim-inline">(Simulyatsiya)</em></span>
+              <h3 id="kpiMoisture">64%</h3>
+              <span class="kpi-trend positive"><i class="fa-solid fa-check-circle"></i> Optimal daraja</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon teal"><i class="fa-solid fa-temperature-half"></i></div>
+            <div class="kpi-info">
+              <span class="kpi-label">Tuproq Harorati <em class="sim-inline">(Simulyatsiya)</em></span>
+              <h3 id="kpiSoilTemp">19.5°C</h3>
+              <span class="kpi-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +1.2°C kechagidan</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon emerald"><i class="fa-solid fa-leaf"></i></div>
+            <div class="kpi-info">
+              <span class="kpi-label">Kutilayotgan Hosildorlik</span>
+              <h3 id="kpiYield">6.8 t/ga</h3>
+              <span class="kpi-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +14% reja bo'yicha</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon lime"><i class="fa-solid fa-faucet-drip"></i></div>
+            <div class="kpi-info">
+              <span class="kpi-label">Suv Tejamkorligi <em class="sim-inline">(Simulyatsiya)</em></span>
+              <h3 id="kpiWaterSaved">32%</h3>
+              <span class="kpi-trend positive"><i class="fa-solid fa-shield-halved"></i> Tomchilatib sug'orish</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Productivity Charts & Tasks -->
+        <div class="dashboard-grid">
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h2>Ferma Hosildorligi va Resurs Samaradorligi</h2>
+                <p>Yillik hosil hajmi (tonna) va suv sarfi indeksi (Simulyatsiya tahlili)</p>
+              </div>
+              <select id="chartYearFilter" class="select-sm">
+                <option value="2026">2026 Mavsum</option>
+                <option value="2025">2025 Mavsum</option>
+              </select>
+            </div>
+            <div class="chart-container">
+              <canvas id="productivityChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card tasks-card">
+            <div class="card-header">
+              <div>
+                <h2>Kunlik Agro Vazifalar</h2>
+                <p>Brauzer xotirasida (LocalStorage) saqlanadi</p>
+              </div>
+            </div>
+            <form id="taskForm" class="task-form">
+              <input type="text" id="taskInput" placeholder="Yangi agro vazifa qo'shish..." required />
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i></button>
+            </form>
+            <ul class="task-list" id="taskList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CROP CATALOG SECTION -->
+      <section class="tab-section" id="tab-crops">
+        <div class="section-header">
+          <div>
+            <h2>Ekinlar Katalogi</h2>
+            <p>O'zbekiston iqlimiga moslashtirilgan yuqori hosildor navlar va ularni saqlash imkoniyati</p>
+          </div>
+          <div class="filter-bar">
+            <select id="cropCategoryFilter" class="select-sm">
+              <option value="all">Barcha toifalar</option>
+              <option value="Donli ekinlar">Donli ekinlar</option>
+              <option value="Sabzavotlar">Sabzavotlar</option>
+              <option value="Mevali bog'lar">Mevali bog'lar</option>
+              <option value="Texnik ekinlar">Texnik ekinlar</option>
+            </select>
+            <button class="btn btn-outline" id="showSavedCropsBtn">
+              <i class="fa-solid fa-bookmark"></i> Tanlanganlar (<span id="savedCropsCount">0</span>)
+            </button>
+          </div>
+        </div>
+        <div class="cards-grid" id="cropsGrid"></div>
+      </section>
+
+      <!-- 3. PLANT INFORMATION LIBRARY -->
+      <section class="tab-section" id="tab-library">
+        <div class="section-header">
+          <div>
+            <h2>O'simliklar Ma'lumot Kutubxonasi</h2>
+            <p>Botanik xususiyatlar, kasalliklardan himoya va o'g'itlash me'yorlari</p>
+          </div>
+          <div class="filter-bar">
+            <input type="text" id="librarySearch" class="input-sm" placeholder="O'simlik nomini yozing..." />
+          </div>
+        </div>
+        <div class="library-grid" id="libraryGrid"></div>
+      </section>
+
+      <!-- 4. IRRIGATION & SOIL SIMULATION -->
+      <section class="tab-section" id="tab-irrigation">
+        <div class="alert-banner">
+          <i class="fa-solid fa-circle-info"></i>
+          <div>
+            <strong>Simulyatsiya Ogohlantirishi:</strong> Quyidagi barcha sensor ko'rsatkichlari (namlik, pH, NPK) interaktiv modellashtirilgan ma'lumotlardir. Nasosni yoqish orqali tuproq namligi o'zgarishini sinab ko'ring.
+          </div>
+        </div>
+
+        <div class="irrigation-grid">
+          <!-- Irrigation Controller -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Sug'orish Tizimi Simulyatori</h2>
+                <p>Zonalar bo'yicha suv ta'minotini boshqarish</p>
+              </div>
+              <span class="sim-badge">Simulyatsiya Sensorlari</span>
+            </div>
+
+            <div class="zones-list" id="irrigationZones"></div>
+          </div>
+
+          <!-- Soil Condition Simulation -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Tuproq Holati Tahlili (Simulyatsiya)</h2>
+                <p>Kimyoviy va fizik ko'rsatkichlar modeli</p>
+              </div>
+              <button class="btn btn-sm btn-outline" id="simulateSoilSampleBtn">
+                <i class="fa-solid fa-arrows-rotate"></i> Yangi namuna olish
+              </button>
+            </div>
+
+            <div class="soil-metrics" id="soilMetricsContainer"></div>
+
+            <div class="chart-container-sm">
+              <canvas id="soilChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CROP CALENDAR -->
+      <section class="tab-section" id="tab-calendar">
+        <div class="section-header">
+          <div>
+            <h2>Agrotexnik Ekin Taqvimi</h2>
+            <p>Ekish, parvarishlash va hosilni yig'ib olish davrlari jadvali</p>
+          </div>
+          <select id="calendarSeasonFilter" class="select-sm">
+            <option value="all">Barcha fasllar</option>
+            <option value="Bahor">Bahorgi mavsum</option>
+            <option value="Yoz">Yozgi parvarish</option>
+            <option value="Kuz">Kuzgi ekish va yig'im</option>
+          </select>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-responsive">
+            <table class="agro-table">
+              <thead>
+                <tr>
+                  <th>Ekin nomi</th>
+                  <th>Ekish muddati</th>
+                  <th>Vegetatsiya davri</th>
+                  <th>Sug'orish davriyligi</th>
+                  <th>Hosil yig'ish</th>
+                  <th>Holat</th>
+                </tr>
+              </thead>
+              <tbody id="calendarTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. AGRICULTURAL EQUIPMENT CATALOG -->
+      <section class="tab-section" id="tab-equipment">
+        <div class="section-header">
+          <div>
+            <h2>Zamonaviy Agro Texnika Katalogi</h2>
+            <p>Aqlli traktorlar, agro-dronlar va sensorli texnikalar</p>
+          </div>
+          <select id="equipmentTypeFilter" class="select-sm">
+            <option value="all">Barcha texnikalar</option>
+            <option value="Traktorlar">Traktorlar</option>
+            <option value="Dronlar">Agro Dronlar</option>
+            <option value="Kombaynlar">Kombaynlar</option>
+            <option value="Sug'orish">Sug'orish uskunalari</option>
+          </select>
+        </div>
+        <div class="cards-grid" id="equipmentGrid"></div>
+      </section>
+
+      <!-- 7. FARMING NEWS -->
+      <section class="tab-section" id="tab-news">
+        <div class="section-header">
+          <div>
+            <h2>Qishloq Xo'jaligi Yangiliklari va Maqolalar</h2>
+            <p>Sohadagi innovatsiyalar, grantlar va agrotexnologiya sharhlari</p>
+          </div>
+        </div>
+        <div class="news-grid" id="newsGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal for Details -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModal" aria-label="Yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
